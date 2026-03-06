@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEXT sharer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="role-modal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to TGNAS Text Sharer</h2>
+            <p>Select your role for this session:</p>
+            <div id="role-buttons">
+                <button id="btn-sender">Create Room (Sender)</button>
+                <button id="btn-receiver">Join Room (Receiver)</button>
+            </div>
+            <div id="receiver-section" class="hidden">
+                <input type="text" id="modal-join-input" placeholder="Enter Room Code">
+                <button id="modal-join-btn">Join Room</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="room-controls">
+        <span id="room-id-display">Waiting for selection...</span>
+        <button id="copy-room-btn" class="hidden">Copy Room Code</button>
+        <span id="connection-status">Connecting...</span>
+    </div>
+
+    <div class="main-container">
+        <div class="box">
+            <h3>Type Here</h3>
+            <textarea name="user-input" id="user-input" class="user-input"
+                placeholder="Your text to share..."></textarea>
+        </div>
+        <div class="box">
+            <div class="preview-header">
+                <h3>Live Preview</h3>
+                <button id="copy-preview-btn">Copy Preview</button>
+            </div>
+            <div id="preview-box" class="preview-box"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
